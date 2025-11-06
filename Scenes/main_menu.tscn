@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://be8fp8psgums2"]
+
+[ext_resource type="Script" uid="uid://b174egjhx1fm4" path="res://Scripts/main_menu.gd" id="1_28flt"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_28flt")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="PanelContainer" type="PanelContainer" parent="UILayer"]
+offset_right = 96.0
+offset_bottom = 66.0
+
+[node name="GridContainer" type="GridContainer" parent="UILayer/PanelContainer"]
+layout_mode = 2
+
+[node name="ButtonStart" type="Button" parent="UILayer/PanelContainer/GridContainer"]
+layout_mode = 2
+text = "Start Game"
+
+[node name="ButtonQuit" type="Button" parent="UILayer/PanelContainer/GridContainer"]
+layout_mode = 2
+text = "Exit"
+
+[connection signal="pressed" from="UILayer/PanelContainer/GridContainer/ButtonStart" to="." method="_on_button_start_pressed"]
+[connection signal="pressed" from="UILayer/PanelContainer/GridContainer/ButtonQuit" to="." method="_on_button_quit_pressed"]

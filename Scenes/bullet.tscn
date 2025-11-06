@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bboq5y675xemx"]
+
+[ext_resource type="Script" uid="uid://4fatr3rvioxj" path="res://Scripts/bullet.gd" id="1_oduel"]
+[ext_resource type="Texture2D" uid="uid://shrpb4d3tsql" path="res://Assets/PixelAdventure/Traps/Saw/Chain.png" id="1_xjght"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oduel"]
+radius = 2.236068
+
+[node name="bullet" type="Area2D"]
+collision_layer = 4
+collision_mask = 10
+script = ExtResource("1_oduel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_oduel")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_xjght")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

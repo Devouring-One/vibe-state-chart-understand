@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://db70dm4ig4l46"]
+
+[ext_resource type="Script" uid="uid://bi3natvl0vnni" path="res://Scripts/lift.gd" id="2_lift"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5wue2"]
+size = Vector2(46, 4)
+
+[sub_resource type="Gradient" id="Gradient_ktncp"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5wue2"]
+gradient = SubResource("Gradient_ktncp")
+width = 32
+
+[node name="Lift" type="AnimatableBody2D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("2_lift")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_5wue2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0.008280873, -0.0021364351)
+rotation = -1.5707964
+scale = Vector2(0.123921864, 46.013794)
+texture = SubResource("GradientTexture1D_5wue2")

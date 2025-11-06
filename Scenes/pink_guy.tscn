@@ -1,0 +1,248 @@
+[gd_scene load_steps=26 format=3 uid="uid://dxnjiop3jx0ll"]
+
+[ext_resource type="Script" uid="uid://c5no42lqgi4fq" path="res://Scripts/pink_guy.gd" id="1_rxdgv"]
+[ext_resource type="Texture2D" uid="uid://23rry4ef3s1j" path="res://Assets/PixelAdventure/Main Characters/Pink Man/full.png" id="2_lakju"]
+[ext_resource type="PackedScene" uid="uid://bboq5y675xemx" path="res://Scenes/bullet.tscn" id="2_lly3r"]
+[ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="3_x7qiu"]
+[ext_resource type="Script" uid="uid://c1vp0ojjvaby1" path="res://addons/godot_state_charts/parallel_state.gd" id="4_lly3r"]
+[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="4_utj3f"]
+[ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="5_lly3r"]
+[ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="6_wjrwv"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7jxu4"]
+radius = 6.724332
+height = 24.0
+
+[sub_resource type="Animation" id="Animation_vn0fq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_lly3r"]
+resource_name = "doubleJump"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 5]
+}
+
+[sub_resource type="Animation" id="Animation_x7qiu"]
+resource_name = "fall"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [6]
+}
+
+[sub_resource type="Animation" id="Animation_krm5u"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [14, 24]
+}
+
+[sub_resource type="Animation" id="Animation_utj3f"]
+resource_name = "move"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1.035265),
+"update": 0,
+"values": [26, 37]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wjrwv"]
+_data = {
+&"RESET": SubResource("Animation_vn0fq"),
+&"doubleJump": SubResource("Animation_lly3r"),
+&"fall": SubResource("Animation_x7qiu"),
+&"idle": SubResource("Animation_krm5u"),
+&"move": SubResource("Animation_utj3f")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0ankm"]
+animation = &"doubleJump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cqaeo"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_12ddx"]
+animation = &"move"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hu65c"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7jxu4"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yd15s"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mk8hn"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_riai4"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2gkry"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_kk6m8"]
+states/End/position = Vector2(530, 100)
+states/doubleJump/node = SubResource("AnimationNodeAnimation_0ankm")
+states/doubleJump/position = Vector2(370, 100)
+states/idle/node = SubResource("AnimationNodeAnimation_cqaeo")
+states/idle/position = Vector2(200, 190)
+states/move/node = SubResource("AnimationNodeAnimation_12ddx")
+states/move/position = Vector2(370, 190)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_hu65c"), "idle", "move", SubResource("AnimationNodeStateMachineTransition_7jxu4"), "move", "idle", SubResource("AnimationNodeStateMachineTransition_yd15s"), "move", "doubleJump", SubResource("AnimationNodeStateMachineTransition_mk8hn"), "doubleJump", "End", SubResource("AnimationNodeStateMachineTransition_riai4"), "doubleJump", "move", SubResource("AnimationNodeStateMachineTransition_2gkry")]
+
+[node name="PinkGuy" type="CharacterBody2D"]
+collision_mask = 10
+script = ExtResource("1_rxdgv")
+bullet_scene = ExtResource("2_lly3r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_7jxu4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_wjrwv")
+}
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_lakju")
+hframes = 43
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeStateMachine_kk6m8")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="StateChart" type="Node" parent="."]
+script = ExtResource("3_x7qiu")
+metadata/_custom_type_script = "uid://couw105c3bde4"
+
+[node name="ParallelState" type="Node" parent="StateChart"]
+script = ExtResource("4_lly3r")
+
+[node name="MovementStates" type="Node" parent="StateChart/ParallelState"]
+script = ExtResource("4_utj3f")
+initial_state = NodePath("Grounded")
+
+[node name="Grounded" type="Node" parent="StateChart/ParallelState/MovementStates"]
+script = ExtResource("5_lly3r")
+
+[node name="On Jump" type="Node" parent="StateChart/ParallelState/MovementStates/Grounded"]
+script = ExtResource("6_wjrwv")
+to = NodePath("../../Airborne/DoubleJumpEnabled")
+event = &"jump"
+delay_in_seconds = "0.0"
+
+[node name="On Airborne" type="Node" parent="StateChart/ParallelState/MovementStates/Grounded"]
+script = ExtResource("6_wjrwv")
+to = NodePath("../../Airborne")
+event = &"airborne"
+delay_in_seconds = "0.0"
+
+[node name="Airborne" type="Node" parent="StateChart/ParallelState/MovementStates"]
+script = ExtResource("4_utj3f")
+initial_state = NodePath("CoyoteJumpEnabled")
+
+[node name="On Grounded" type="Node" parent="StateChart/ParallelState/MovementStates/Airborne"]
+script = ExtResource("6_wjrwv")
+to = NodePath("../../Grounded")
+event = &"grounded"
+delay_in_seconds = "0.0"
+
+[node name="CoyoteJumpEnabled" type="Node" parent="StateChart/ParallelState/MovementStates/Airborne"]
+script = ExtResource("5_lly3r")
+
+[node name="On Jump" type="Node" parent="StateChart/ParallelState/MovementStates/Airborne/CoyoteJumpEnabled"]
+script = ExtResource("6_wjrwv")
+to = NodePath("../../DoubleJumpEnabled")
+event = &"jump"
+delay_in_seconds = "0.0"
+
+[node name="On Expiration" type="Node" parent="StateChart/ParallelState/MovementStates/Airborne/CoyoteJumpEnabled"]
+script = ExtResource("6_wjrwv")
+to = NodePath("../../CannotJump")
+delay_in_seconds = "0.2"
+
+[node name="DoubleJumpEnabled" type="Node" parent="StateChart/ParallelState/MovementStates/Airborne"]
+script = ExtResource("5_lly3r")
+
+[node name="On Jump" type="Node" parent="StateChart/ParallelState/MovementStates/Airborne/DoubleJumpEnabled"]
+script = ExtResource("6_wjrwv")
+to = NodePath("../../CannotJump")
+event = &"jump"
+delay_in_seconds = "0.0"
+
+[node name="CannotJump" type="Node" parent="StateChart/ParallelState/MovementStates/Airborne"]
+script = ExtResource("5_lly3r")
+
+[node name="ShootingStates" type="Node" parent="StateChart/ParallelState"]
+script = ExtResource("4_utj3f")
+initial_state = NodePath("CanShoot")
+
+[node name="CanShoot" type="Node" parent="StateChart/ParallelState/ShootingStates"]
+script = ExtResource("5_lly3r")
+
+[node name="To CannotShoot" type="Node" parent="StateChart/ParallelState/ShootingStates/CanShoot"]
+script = ExtResource("6_wjrwv")
+to = NodePath("../../CannotShoot")
+event = &"shoot"
+delay_in_seconds = "0.0"
+
+[node name="CannotShoot" type="Node" parent="StateChart/ParallelState/ShootingStates"]
+script = ExtResource("5_lly3r")
+
+[node name="To CanShoot" type="Node" parent="StateChart/ParallelState/ShootingStates/CannotShoot"]
+script = ExtResource("6_wjrwv")
+to = NodePath("../../CanShoot")
+delay_in_seconds = "0.1"
+
+[connection signal="state_physics_processing" from="StateChart/ParallelState/MovementStates/Grounded" to="." method="_on_jump_enabled_state_physics_processing"]
+[connection signal="state_physics_processing" from="StateChart/ParallelState/MovementStates/Airborne/CoyoteJumpEnabled" to="." method="_on_jump_enabled_state_physics_processing"]
+[connection signal="state_physics_processing" from="StateChart/ParallelState/MovementStates/Airborne/DoubleJumpEnabled" to="." method="_on_jump_enabled_state_physics_processing"]
+[connection signal="taken" from="StateChart/ParallelState/MovementStates/Airborne/DoubleJumpEnabled/On Jump" to="." method="_on_double_jump_jump"]
+[connection signal="state_processing" from="StateChart/ParallelState/ShootingStates/CanShoot" to="." method="_on_can_shoot_state_processing"]
