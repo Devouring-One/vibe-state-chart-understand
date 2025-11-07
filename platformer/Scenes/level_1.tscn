@@ -1,13 +1,13 @@
 [gd_scene load_steps=13 format=4 uid="uid://dvoe726avdkr"]
 
-[ext_resource type="Script" uid="uid://bch8408kgg2pd" path="res://Scripts/level_1.gd" id="1_8ffim"]
+[ext_resource type="Script" uid="uid://bch8408kgg2pd" path="res://platformer/Scripts/level_1.gd" id="1_8ffim"]
 [ext_resource type="Texture2D" uid="uid://10actbd5hvu0" path="res://Assets/PixelAdventure/Terrain/Terrain (16x16).png" id="1_vk57k"]
-[ext_resource type="Script" uid="uid://fqvg8em4koc" path="res://Scripts/camera.gd" id="2_camera"]
-[ext_resource type="PackedScene" uid="uid://dxnjiop3jx0ll" path="res://Scenes/pink_guy.tscn" id="3_xfk5q"]
+[ext_resource type="Script" uid="uid://fqvg8em4koc" path="res://platformer/Scripts/camera.gd" id="2_camera"]
+[ext_resource type="PackedScene" uid="uid://dxnjiop3jx0ll" path="res://platformer/Scenes/pink_guy.tscn" id="3_xfk5q"]
 [ext_resource type="PackedScene" uid="uid://bcwkugn6v3oy7" path="res://addons/godot_state_charts/utilities/state_chart_debugger.tscn" id="4_7p6j4"]
-[ext_resource type="PackedScene" uid="uid://ccokg8v05ynl0" path="res://Scenes/crate.tscn" id="5_6444e"]
-[ext_resource type="PackedScene" uid="uid://belgph5lqfxm1" path="res://Scenes/LiftPath.tscn" id="6_lsmp6"]
-[ext_resource type="PackedScene" uid="uid://db70dm4ig4l46" path="res://Scenes/lift.tscn" id="8_xrdnt"]
+[ext_resource type="PackedScene" uid="uid://ccokg8v05ynl0" path="res://platformer/Scenes/crate.tscn" id="5_6444e"]
+[ext_resource type="PackedScene" uid="uid://belgph5lqfxm1" path="res://platformer/Scenes/LiftPath.tscn" id="6_lsmp6"]
+[ext_resource type="PackedScene" uid="uid://db70dm4ig4l46" path="res://platformer/Scenes/lift.tscn" id="8_xrdnt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8ffim"]
 texture = ExtResource("1_vk57k")
@@ -522,15 +522,6 @@ script = ExtResource("2_camera")
 [node name="PinkGuy" parent="." instance=ExtResource("3_xfk5q")]
 position = Vector2(50, 174)
 
-[node name="Crate" parent="." instance=ExtResource("5_6444e")]
-position = Vector2(103, 338)
-
-[node name="Crate2" parent="." instance=ExtResource("5_6444e")]
-position = Vector2(194, 277)
-
-[node name="Crate3" parent="." instance=ExtResource("5_6444e")]
-position = Vector2(354, 245)
-
 [node name="Movables" type="Node2D" parent="."]
 
 [node name="Path2D" parent="Movables" instance=ExtResource("6_lsmp6")]
@@ -567,5 +558,16 @@ loop = false
 [node name="Lift" parent="Movables/Path2D3/PathFollow2D" instance=ExtResource("8_xrdnt")]
 rotation = 1.5707964
 
-[node name="Crate4" parent="." instance=ExtResource("5_6444e")]
+[node name="Crates" type="Node2D" parent="."]
+
+[node name="Crate" parent="Crates" instance=ExtResource("5_6444e")]
+position = Vector2(103, 338)
+
+[node name="Crate2" parent="Crates" instance=ExtResource("5_6444e")]
+position = Vector2(194, 277)
+
+[node name="Crate3" parent="Crates" instance=ExtResource("5_6444e")]
+position = Vector2(354, 245)
+
+[node name="Crate4" parent="Crates" instance=ExtResource("5_6444e")]
 position = Vector2(444, 204)

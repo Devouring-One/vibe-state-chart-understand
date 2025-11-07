@@ -1,8 +1,8 @@
 [gd_scene load_steps=26 format=3 uid="uid://dxnjiop3jx0ll"]
 
-[ext_resource type="Script" uid="uid://c5no42lqgi4fq" path="res://Scripts/pink_guy.gd" id="1_rxdgv"]
+[ext_resource type="Script" uid="uid://c5no42lqgi4fq" path="res://platformer/Scripts/pink_guy.gd" id="1_rxdgv"]
 [ext_resource type="Texture2D" uid="uid://23rry4ef3s1j" path="res://Assets/PixelAdventure/Main Characters/Pink Man/full.png" id="2_lakju"]
-[ext_resource type="PackedScene" uid="uid://bboq5y675xemx" path="res://Scenes/bullet.tscn" id="2_lly3r"]
+[ext_resource type="PackedScene" uid="uid://bboq5y675xemx" path="res://platformer/Scenes/bullet.tscn" id="2_lly3r"]
 [ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="3_x7qiu"]
 [ext_resource type="Script" uid="uid://c1vp0ojjvaby1" path="res://addons/godot_state_charts/parallel_state.gd" id="4_lly3r"]
 [ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="4_utj3f"]

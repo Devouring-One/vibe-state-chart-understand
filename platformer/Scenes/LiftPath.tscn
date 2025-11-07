@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://belgph5lqfxm1"]
 
-[ext_resource type="Script" uid="uid://cy6yyecmelrx2" path="res://Scripts/lift_path.gd" id="1_pjxyi"]
+[ext_resource type="Script" uid="uid://cy6yyecmelrx2" path="res://platformer/Scripts/lift_path.gd" id="1_pjxyi"]
 
 [sub_resource type="Curve2D" id="Curve2D_pjxyi"]
 _data = {

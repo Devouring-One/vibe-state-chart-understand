@@ -12,7 +12,7 @@ func _on_exit_state_entered() -> void:
     get_tree().quit()
 
 func _on_game_state_entered() -> void:
-    var level_scene = preload("res://Scenes/level_1.tscn")
+    var level_scene = preload("res://platformer/Scenes/level_1.tscn")
     level_instance = level_scene.instantiate()
     add_child(level_instance)
 
@@ -22,7 +22,7 @@ func _on_game_state_exited() -> void:
         level_instance = null
 
 func _on_main_menu_state_entered() -> void:
-    var main_menu_scene = preload("res://Scenes/main_menu.tscn")
+    var main_menu_scene = preload("res://CoreSystems/main_menu.tscn")
     menu_instance = main_menu_scene.instantiate()
     add_child(menu_instance)
 

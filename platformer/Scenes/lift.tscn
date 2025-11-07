@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://db70dm4ig4l46"]
 
-[ext_resource type="Script" uid="uid://bi3natvl0vnni" path="res://Scripts/lift.gd" id="2_lift"]
+[ext_resource type="Script" uid="uid://bi3natvl0vnni" path="res://platformer/Scripts/lift.gd" id="2_lift"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5wue2"]
 size = Vector2(46, 4)
